@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>お問い合わせ</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div>
+    {{ form.name.label_tag }}<br>
+    {{ form.name }} {{ form.name.errors }}
+  </div>
+  <div>
+    {{ form.email.label_tag }}<br>
+    {{ form.email }} {{ form.email.errors }}
+  </div>
+  <div>
+    {{ form.subject.label_tag }}<br>
+    {{ form.subject }} {{ form.subject.errors }}
+  </div>
+  <div>
+    {{ form.message.label_tag }}<br>
+    {{ form.message }} {{ form.message.errors }}
+  </div>
+  <div>
+    {{ form.attachment.label_tag }}<br>
+    {{ form.attachment }} {{ form.attachment.errors }}
+  </div>
+  <button type="submit">送信</button>
+</form>
+{% endblock %}
